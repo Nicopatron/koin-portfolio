@@ -2,20 +2,24 @@
 
 Application for **Claude AI & Automation Specialist** at Koin Limited.
 
-This repo is a live portfolio of my AI + automation work, tailored to Koin: harness showcase, a concrete case study for the brand portfolio, and proof of shipped work across my own products and client engagements.
+Three pieces here: who I am, a case study on extending your Yuma AI deployment across all six brands, and a technical map of the harness I operate daily.
 
-> **Built in Claude Code.** This README, the case study, and the supporting notes were all produced in a Claude Code session — the same environment I'd work in daily at Koin.
+> Written in Claude Code, from a custom harness. This is the same environment I'd work in at Koin.
 
 ---
 
 ## About Me
 
-I'm an AI + automation specialist from Buenos Aires. Daily Claude Code user since late 2024. Founder of two businesses:
+AI + automation specialist from Buenos Aires. Daily Claude Code user since late 2024.
 
-- **E-Growth Management** — AI/automation consultancy for SMBs (clinics, real estate, wineries). I ship Claude-powered automations and train non-technical teams to operate them.
-- **Medra** — Production SaaS for medical practice management. Real users. Next.js + TypeScript + Supabase.
+I run two businesses:
 
-Background: 4 years of Medicine (CEMIC) before pivoting to business and tech. B.S. in Global Business Management (UADE, 2024). English C1 (Cambridge).
+- **E-Growth Management** — AI/automation consultancy for SMBs (healthcare, real estate, wineries). Claude-powered automations, n8n workflows, training for non-technical teams.
+- **Medra** — SaaS for medical practice management. Private beta with clinics in Buenos Aires. Stack: Next.js, TypeScript, Supabase. Demo available on request.
+
+Background: 4 years of Medicine at CEMIC (2015–2020) before pivoting to business and tech. B.S. in Global Business Management, UADE Business School (2021–2024). English C1 (Cambridge), near-C2 operationally.
+
+Public signal: [100hires-portfolio](https://github.com/Nicopatron/100hires-portfolio) — a portfolio I built for a different role (now on hold) that shows the same methodology as this repo.
 
 ---
 
@@ -23,44 +27,41 @@ Background: 4 years of Medicine (CEMIC) before pivoting to business and tech. B.
 
 | Capability | Evidence |
 |---|---|
-| Multi-agent architectures | Custom harness with ~100 skills, sub-agents, orchestrators, skill graph |
-| MCP integration | Running Context7, Tavily, Playwright, Notion in production |
-| Prompt engineering at scale | Prompt libraries + evals for my own products and client work |
-| Claude across surfaces | Chat, Code, Projects — daily driver for 18+ months |
-| Automation platforms | n8n and Make deployed for clients; webhooks, REST, OAuth |
-| Training non-tech users | E-Growth is literally this — guides, videos, template libs |
-| Full-stack shipping | Medra in production: Next.js, TypeScript, Supabase |
+| Multi-agent architectures | Custom Claude Code harness — 107 active custom skills, 29 automation hooks across 6 execution phases |
+| Plugin / MCP stack | Context7 (docs), Playwright (browser), Notion (KB), Superpowers (meta-skills), Skill-creator, Frontend-design, TypeScript LSP |
+| Prompt engineering at scale | Prompt libraries + style guides per workspace. Evals wired into my `GSD` pipeline before any production change |
+| Claude across surfaces | Chat, Code, Projects. 18+ months daily. Operator, not hobbyist |
+| Automation platforms | n8n and Make deployed across clients. REST, webhooks, OAuth flows |
+| Training non-technical users | E-Growth is this — guides, videos, template libraries per client |
+| Full-stack shipping | Medra runs on Next.js + TypeScript + Supabase. I built it end-to-end |
 
 ---
 
-## Case Study: Extending the Yuma AI Deployment Across Koin's Brand Portfolio
+## Case Study: Moving Your Yuma AI Results to the Other Five Brands in 90 Days
 
 **[Read the full case study →](samples/extending-yuma-across-koin.md)**
 
-Koin's public case study with Yuma AI on The Koin Club achieved 9x ROI and lifted SLA from 6% to 57% on support tickets. That result is replicable across the other five brands — but naive copy-paste will underperform because each brand has distinct tone, product complexity, and customer archetypes.
+Your Yuma deployment on The Koin Club is real shipping work: 9x ROI, SLA from 6% to 57%. My proposal walks through how to compound that across Tilly Pig, Jonny's Sister, Bubba Boo, Wessex Mint, and Pastel Sixteen **without hiring a second specialist**.
 
-The case study walks through:
+The case study covers:
 
-1. How I'd audit Koin's current AI footprint in the first 30 days
-2. A proposed sub-agent architecture with per-brand specialists and a shared orchestrator
-3. Why a brand-scoped Claude Projects + shared MCP layer beats one monolithic agent
-4. Metrics, rollout plan, and guardrails for ethical retention (Koin Club specifically)
+1. A 30-day audit of your current AI footprint and the five things I'd want numbers on before touching architecture (including your Yuma contract terms)
+2. A trade-off matrix between a monolithic brand-context approach and sub-agent orchestration — with a recommendation to start simpler if audit data allows
+3. A rollout plan with **evals gating every production change** (canary at 5%, ramp at 20%, not before)
+4. Risk assessment on Koin Club's subscription flows under UK PECR / CMA dark-patterns guidance
+5. Metrics worth tracking beyond CSAT — retention rate, ticket-volume trending, cost-per-ticket delta per brand
 
 ---
 
-## Harness Showcase
+## Methodology — How I Work
 
-I run a heavily customized Claude Code harness. A sample of what's running:
+Three documented approaches I bring from my own harness. All three are **replicable by your team**: the knowledge lives in artifacts (`CLAUDE.md`, `CONTEXT.md`, `SKILL.md`), not in my head.
 
-- **~100 custom skills** across content, code, research, and operations
-- **Sub-agents**: dispatched for isolated tasks (exploration, review, debugging, research) to keep the main context lean
-- **MCP layer**: Context7 (docs), Tavily (web search), Playwright (browser), Notion (knowledge), plus others per workspace
-- **Skill graph**: MOC-style indexing so skills reference each other without bloating context
-- **Memory system**: persistent file-based memory with retrieval protocols
-- **Hooks**: pre-commit validation, secret scanning, typecheck on edit, post-task verification
-- **Workspaces**: per-project CLAUDE.md + context routing for content, code, research, and consulting
+- **ICM v3** (Isolated Context Management) — per-brand Claude Projects with explicit layer boundaries. Cuts context bleed across brands.
+- **GSD v1.37+** — 7-stage pipeline (brainstorm → spec → discuss → plan → execute → verify → ship) with atomic commits and review gates.
+- **Clief Notes** — research-driven context engineering. 60/30/10 budget (code / orchestration / AI calls), lost-in-the-middle mitigation.
 
-I'm happy to walk through any of this live in a first call. Screenshots and example artifacts in [`research/harness-overview.md`](research/harness-overview.md).
+Full write-up: [`research/methodology.md`](research/methodology.md). Harness details: [`research/harness-overview.md`](research/harness-overview.md).
 
 ---
 
@@ -68,11 +69,9 @@ I'm happy to walk through any of this live in a first call. Screenshots and exam
 
 - **LinkedIn**: [nicolas-patron-uriburu](https://linkedin.com/in/nicolas-patron-uriburu)
 - **GitHub**: [Nicopatron](https://github.com/Nicopatron)
-- **E-Growth Management**: [site link when live]
-- **Medra**: production SaaS, demo available on request
 
 ## Contact
 
 - **Email**: nicopatron96@gmail.com
 - **Phone / WhatsApp**: +54 9 11 4975-6437
-- **Timezone**: Buenos Aires (GMT-3). Fully available for UK business hours.
+- **Timezone**: Buenos Aires (GMT−3). Fully available for UK business hours.
